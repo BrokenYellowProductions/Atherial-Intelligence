@@ -1,4 +1,4 @@
-"""Relix runs in a native window, with a local renderer and image pipeline."""
+"""Atherial Intelligence runs in a native window, with a local renderer and image pipeline."""
 import base64
 import gzip
 from io import BytesIO
@@ -185,7 +185,7 @@ class Preview(QWebEngineView):
         if ok:
             self._probe()
         else:
-            self.fail("Relix could not open its local renderer.")
+            self.fail("Atherial Intelligence could not open its local renderer.")
 
     def _probe(self):
         generation = self.generation
@@ -266,7 +266,7 @@ class Preview(QWebEngineView):
 class RelixWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Relix")
+        self.setWindowTitle("Atherial Intelligence")
         self.resize(560, 790)
         self.setMinimumSize(380, 530)
         self.mode = "Search"
@@ -289,8 +289,8 @@ class RelixWindow(QMainWindow):
         tabs = QFrame(objectName="workspaceTabs")
         tab_row = QHBoxLayout(tabs)
         tab_row.setContentsMargins(20, 6, 20, 4)
-        tab_row.addWidget(QLabel("Relix", objectName="workspaceTitle"))
-        tab_row.addWidget(self.icon_button("close", "Close Relix", self.close))
+        tab_row.addWidget(QLabel("Atherial Intelligence", objectName="workspaceTitle"))
+        tab_row.addWidget(self.icon_button("close", "Close Atherial Intelligence", self.close))
         tab_row.addStretch()
         layout.addWidget(tabs)
 
@@ -355,7 +355,7 @@ class RelixWindow(QMainWindow):
         composer.addWidget(self.input, 1)
         self.settings_button = self.icon_button("gear", "Depth and isolation settings", self.show_settings)
         composer.addWidget(self.settings_button)
-        self.send = self.icon_button("send", "Search Relics", self.submit)
+        self.send = self.icon_button("send", "Search Relicks", self.submit)
         self.send_icon = self.send.icon()
         self.stop_icon = panel_icon("stop")
         QShortcut(QKeySequence(Qt.Key_Escape), self, activated=self.cancel_task)
@@ -406,7 +406,7 @@ class RelixWindow(QMainWindow):
     def update_send(self):
         busy = self.busy()
         name = ("Stop current task" if busy else
-                "Create 3D asset" if self.mode == "Create" else "Search Relics")
+                "Create 3D asset" if self.mode == "Create" else "Search Relicks")
         self.send.setIcon(self.stop_icon if busy else self.send_icon)
         self.send.setIconSize(QSize(30, 30) if busy else QSize(20, 20))
         self.send.setAccessibleName(name)
@@ -415,7 +415,7 @@ class RelixWindow(QMainWindow):
         self.add.setEnabled(not busy)
 
     def show_info(self):
-        QMessageBox.information(self, "Relix", "Drag to orbit. Control-scroll to zoom. "
+        QMessageBox.information(self, "Atherial Intelligence", "Drag to orbit. Control-scroll to zoom. "
                                 "Image-created meshes have a textured front and a liquid backing in the preview.")
 
     def add_image(self):
@@ -656,7 +656,7 @@ class RelixWindow(QMainWindow):
         dialog.exec()
 
     def search_relics(self):
-        self.set_status("Searching the Relix library…")
+        self.set_status("Searching the Relicks catalog…")
         self.start({"kind": "search", "query": self.input.text().strip()}, self.show_results, 20_000)
 
     def show_results(self, folder, result):
@@ -666,14 +666,14 @@ class RelixWindow(QMainWindow):
             self.results.addItem(row["name"])
             self.results.item(self.results.count() - 1).setData(Qt.UserRole, row)
         self.results.setVisible(self.mode == "Search" and bool(rows))
-        self.set_status(f"{len(rows)} matching Relics" if rows else "No matching Relics.")
+        self.set_status(f"{len(rows)} matching Relicks" if rows else "No matching Relicks.")
 
     def select_relic(self, row):
         if self.busy():
             return
         product = row.data(Qt.UserRole)
         if not product["has_mesh"] and not product["has_image"]:
-            self.set_status("This Relic has no local preview in the bundled catalog.")
+            self.set_status("This Relick has no local preview in the bundled catalog.")
             return
         self.set_status(f"Loading {row.text()}…")
         with gzip.open(LOADING_MESH, "rt") as source:
@@ -692,7 +692,7 @@ class RelixWindow(QMainWindow):
 
 def main():
     app = QApplication([])
-    app.setApplicationName("Relix")
+    app.setApplicationName("Atherial Intelligence")
     app.setStyle("Fusion")
     palette = app.palette()
     palette.setColor(QPalette.Highlight, QColor("#57575b"))

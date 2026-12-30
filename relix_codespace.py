@@ -1,4 +1,4 @@
-"""Forward the native Relix window through the Codespace's private browser port."""
+"""Forward the native Atherial Intelligence window through the Codespace's private browser port."""
 
 from contextlib import ExitStack
 import ctypes
@@ -111,11 +111,11 @@ def run_desktop():
         ], stdout=log)
         wait_for_port(DESKTOP_PORT, proxy)
 
-        print(f"Relix desktop listening on http://localhost:{DESKTOP_PORT}/", flush=True)
+        print(f"Atherial Intelligence desktop listening on http://localhost:{DESKTOP_PORT}/", flush=True)
         name = os.environ.get("CODESPACE_NAME")
         domain = os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN")
         if name and domain:
-            print(f"Relix desktop: https://{name}-{DESKTOP_PORT}.{domain}/", flush=True)
+            print(f"Atherial Intelligence desktop: https://{name}-{DESKTOP_PORT}.{domain}/", flush=True)
 
         env = dict(os.environ, DISPLAY=display, RELIX_REMOTE_WINDOW="1", QT_QPA_PLATFORM="xcb")
         env.setdefault("QTWEBENGINE_CHROMIUM_FLAGS", "--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader")

@@ -60,7 +60,7 @@ def prepare_environment():
             return plugins
 
         pip = [str(PYTHON), "-E", "-s", "-m", "pip"]
-        print("Setting up Relix for this checkout…", flush=True)
+        print("Setting up Atherial Intelligence for this checkout…", flush=True)
         subprocess.run([*pip, "install", "-r", str(requirements)], check=True)
         plugins, error = qt_plugins(check_dependencies=True)
         if not plugins and ("libqcocoa" in error or "PySide6" in error):
@@ -102,7 +102,7 @@ def start():
             raise SystemExit(run_desktop())
         plugins = prepare_environment()
     except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
-        raise SystemExit(f"Relix could not start: {error}") from error
+        raise SystemExit(f"Atherial Intelligence could not start: {error}") from error
 
     os.environ.setdefault("HF_HOME", str(ENVIRONMENT / "huggingface"))
     if Path(sys.prefix).resolve() != ENVIRONMENT.resolve():

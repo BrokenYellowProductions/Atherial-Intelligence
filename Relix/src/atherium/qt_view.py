@@ -303,7 +303,7 @@ class AtheriumWorkspace(QWidget):
         info = QPushButton()
         info.setObjectName("modelNavButton")
         apply_icon(info, "info.circle")
-        disclaimer = "Relix imitates the product’s shape. Its preview may differ from the finished product."
+        disclaimer = "Atherial Intelligence imitates the product’s shape. Its preview may differ from the finished product."
         info.setToolTip(disclaimer)
         info.setAccessibleName(disclaimer)
         info.clicked.connect(self.show_disclaimer)

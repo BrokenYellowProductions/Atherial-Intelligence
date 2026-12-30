@@ -1,4 +1,4 @@
-"""Run a single Relix job outside the window process."""
+"""Run a single Atherial Intelligence job outside the window process."""
 
 import base64
 from hashlib import sha256

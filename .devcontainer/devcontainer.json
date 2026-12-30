@@ -1,8 +1,8 @@
 {
-  "name": "Relix",
+  "name": "Atherial Intelligence",
   "portsAttributes": {
     "6080": {
-      "label": "Relix desktop",
+      "label": "Atherial Intelligence desktop",
       "onAutoForward": "openBrowser"
     }
   }
