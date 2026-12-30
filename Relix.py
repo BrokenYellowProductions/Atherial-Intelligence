@@ -355,7 +355,7 @@ class RelixWindow(QMainWindow):
         composer.addWidget(self.input, 1)
         self.settings_button = self.icon_button("gear", "Depth and isolation settings", self.show_settings)
         composer.addWidget(self.settings_button)
-        self.send = self.icon_button("send", "Search Relicks", self.submit)
+        self.send = self.icon_button("send", "Search Items", self.submit)
         self.send_icon = self.send.icon()
         self.stop_icon = panel_icon("stop")
         QShortcut(QKeySequence(Qt.Key_Escape), self, activated=self.cancel_task)
@@ -406,7 +406,7 @@ class RelixWindow(QMainWindow):
     def update_send(self):
         busy = self.busy()
         name = ("Stop current task" if busy else
-                "Create 3D asset" if self.mode == "Create" else "Search Relicks")
+                "Create 3D asset" if self.mode == "Create" else "Search Items")
         self.send.setIcon(self.stop_icon if busy else self.send_icon)
         self.send.setIconSize(QSize(30, 30) if busy else QSize(20, 20))
         self.send.setAccessibleName(name)
@@ -656,7 +656,7 @@ class RelixWindow(QMainWindow):
         dialog.exec()
 
     def search_relics(self):
-        self.set_status("Searching the Relicks catalog…")
+        self.set_status("Searching the Items catalog…")
         self.start({"kind": "search", "query": self.input.text().strip()}, self.show_results, 20_000)
 
     def show_results(self, folder, result):
@@ -666,14 +666,14 @@ class RelixWindow(QMainWindow):
             self.results.addItem(row["name"])
             self.results.item(self.results.count() - 1).setData(Qt.UserRole, row)
         self.results.setVisible(self.mode == "Search" and bool(rows))
-        self.set_status(f"{len(rows)} matching Relicks" if rows else "No matching Relicks.")
+        self.set_status(f"{len(rows)} matching Items" if rows else "No matching Items.")
 
     def select_relic(self, row):
         if self.busy():
             return
         product = row.data(Qt.UserRole)
         if not product["has_mesh"] and not product["has_image"]:
-            self.set_status("This Relick has no local preview in the bundled catalog.")
+            self.set_status("This Item has no local preview in the bundled catalog.")
             return
         self.set_status(f"Loading {row.text()}…")
         with gzip.open(LOADING_MESH, "rt") as source:

@@ -1,4 +1,4 @@
-"""Search the exported Relicks catalog with Atherium's original search logic."""
+"""Search the exported Items catalog with Atherium's original search logic."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import sys

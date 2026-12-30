@@ -1136,7 +1136,7 @@ class VaelEditor(QWidget):
             return
         self.identifier = record["id"]
         self.save_button.setEnabled(True)
-        self.notice.setText("Saved in Relicks → Your library and User Context → Relicks")
+        self.notice.setText("Saved in Items → Your library and User Context → Items")
         self.saved.emit(record)
 
     def save_failed(self, kind, message):
@@ -1409,7 +1409,7 @@ class FinishedVael(QWidget):
         self.gallery.show_images(self.design_views)
         if image_loader:
             self.gallery_worker.run("views", lambda: additional_design_views(detail, variant_id, exports, image_loader))
-        self.notice = QLabel("Saved in Relicks → Your library and User Context → Relicks" if record else "")
+        self.notice = QLabel("Saved in Items → Your library and User Context → Items" if record else "")
         self.notice.setWordWrap(True)
         side.addWidget(self.notice)
         cached = self.photo_cache_path()
@@ -1603,7 +1603,7 @@ class FinishedVael(QWidget):
         self.design["id"] = record["id"]
         self.save_button.setText("Saved")
         self.save_button.setEnabled(self.title.text().strip() != self.saved_title)
-        self.notice.setText("Saved in Relicks → Your library and User Context → Relicks")
+        self.notice.setText("Saved in Items → Your library and User Context → Items")
         self.saved.emit(record)
         if self.order_pending:
             self.order_pending = False

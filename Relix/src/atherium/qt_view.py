@@ -589,7 +589,7 @@ class AtherialPage(QWidget):
         header.addStretch()
         self.header_title = title
         self.buttons = []
-        for index, name in enumerate(("Aegents", "Relicks")):
+        for index, name in enumerate(("Aegents", "Items")):
             button = QPushButton(name)
             button.setCheckable(True)
             button.setMinimumSize(100, 30)
@@ -718,7 +718,7 @@ class AtherialPage(QWidget):
         catalog_layout = QVBoxLayout(self.catalog_page)
         catalog_layout.setContentsMargins(0, 0, 0, 0)
         catalog_header = QHBoxLayout()
-        catalog_header.addWidget(QLabel("Relicks", objectName="settingsSection"))
+        catalog_header.addWidget(QLabel("Items", objectName="settingsSection"))
         catalog_header.addStretch()
         catalog_layout.addLayout(catalog_header)
         self.category_list = QWidget()
@@ -768,7 +768,7 @@ class AtherialPage(QWidget):
         self.send = SendButton()
         self.send.setObjectName("sendButton")
         self.send.refresh_send_icon()
-        self.send.setAccessibleName("Search Relicks")
+        self.send.setAccessibleName("Search Items")
         self.send.clicked.connect(self.search)
         query_layout.addWidget(self.send)
         self.query_box.setMinimumHeight(76)
@@ -780,7 +780,7 @@ class AtherialPage(QWidget):
         self.aegent_search.setProperty("catalogSearch", True)
         self.aegent_search.setMinimumHeight(64)
         self.searches.addWidget(self.aegent_search)
-        self.vael_search = self.bottom_search("Search the Relicks catalog", self._search_catalog)
+        self.vael_search = self.bottom_search("Search the Items catalog", self._search_catalog)
         self.library_search = self.bottom_search("Search your library", self._filter_library, live=True)
         search_dock = QVBoxLayout()
         search_dock.setContentsMargins(16, 0, 16, 18)
@@ -873,7 +873,7 @@ class AtherialPage(QWidget):
                 QTimer.singleShot(0, self.start_catalog_if_needed)
             if self.online and not self.catalog_started:
                 self.catalog_started = True
-                self.catalog_status.setText("Loading Relicks…")
+                self.catalog_status.setText("Loading Items…")
                 self.worker.run("catalog", self.load_catalog)
         if self.online:
             self.searches.setCurrentIndex(self.view_index)

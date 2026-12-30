@@ -1,6 +1,6 @@
 # Atherial Intelligence
 
-Atherial Intelligence brings the Atheria workspace view into a standalone local window. It pairs the existing Atherium liquid renderer and offline Relicks catalog with the image-to-mesh pipeline.
+Atherial Intelligence brings the Atheria workspace view into a standalone local window. It pairs the existing Atherium liquid renderer and offline Items catalog with the image-to-mesh pipeline.
 
 ## Run Atherial Intelligence
 
@@ -16,7 +16,7 @@ In GitHub Codespaces, run the same command in the repository terminal. On the fi
 
 ## Use the workspace
 
-- **Search** opens the bundled Relicks catalog. Select an item to view its mesh or cached image when one is available.
+- **Search** opens the bundled Items catalog. Select an item to view its mesh or cached image when one is available.
 - **Create** opens the image workflow. Use **+** to attach an image. Its thumbnail appears in the composer and clears on send. You can adjust the depth and mask threshold sliders with **⚙** and press **→** to create. The text field is reserved for a future image generator.
 - While Atherial Intelligence is working, the send arrow becomes a white **Stop** button. Closing the window also stops the current job. The workspace times out a stalled job and cleans up its temporary files.
 - The liquid sweep shows the input, isolation, depth map, and final mesh in order. Use **✎** to review the phase images and **↓** to save the GLB.
